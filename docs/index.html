@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans" data-build="48ef63f23742b4b3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; worker-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fff4ca">
+<title>拍点奇旅 · Beatbound</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./play.css">
+<script defer src="./play.js"></script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="720" height="1440" tabindex="0" aria-label="拍点奇旅。轻点屏幕跟拍，双手模式可用键盘 F 和 J 分别操作左右两侧。"></canvas>
+  <section id="door" aria-labelledby="name">
+    <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="inside">
+      <svg class="charm" viewBox="0 0 240 130" aria-hidden="true" stroke-linejoin="round">
+        <ellipse cx="123" cy="114" rx="68" ry="7" fill="#e5a64f" opacity=".45"/>
+        <path fill="#f77445" d="M35 24Q35 38 49 38Q35 38 35 52Q35 38 21 38Q35 38 35 24"/>
+        <path fill="#178f82" d="M201 67Q201 82 216 82Q201 82 201 97Q201 82 186 82Q201 82 201 67"/>
+        <path fill="#ffb72c" d="M181 4Q181 15 192 15Q181 15 181 26Q181 15 170 15Q181 15 181 4"/>
+        <g transform="rotate(-8 120 65)" stroke="#40251a" stroke-width="4.6">
+          <path d="M93 57V37a27 27 0 0 1 54 0v20h-14V37a13 13 0 0 0-26 0v20z" fill="#44bdac"/>
+          <rect x="65" y="43" width="110" height="67" rx="20" fill="#ffa41c"/>
+          <path d="M76 64q0-10 10-10" stroke="#fff4ca" stroke-linecap="round" fill="none"/>
+          <g fill="#fffae6" stroke-width="3.5"><ellipse cx="107" cy="74" rx="11" ry="13"/><ellipse cx="133" cy="74" rx="11" ry="13"/></g>
+          <g fill="#40251a" stroke="none"><circle cx="111" cy="76" r="6"/><circle cx="137" cy="76" r="6"/></g>
+          <path d="M114 93q6 6 12 0" fill="none" stroke-width="3.3" stroke-linecap="round"/>
+        </g>
+        <path d="M61 69l-12-4m11 14-14 2m133-34 12-6" stroke="#40251a" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <h1 id="name"><span>拍</span><span>点</span><span>奇</span><span>旅</span></h1>
+      <div class="wordmark">BEATBOUND</div>
+      <p class="edition">小卖部门口 <b>·</b> 90 秒试玩</p>
+      <form id="unlock" novalidate autocomplete="off">
+        <div class="entry">
+          <input id="code" type="password" aria-label="试玩口令" placeholder="输入试玩口令" aria-describedby="status" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off" enterkeyhint="go" maxlength="48">
+          <button id="reveal" type="button" aria-label="显示口令" aria-pressed="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12q10-15 20 0Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4L20 20"/></svg>
+          </button>
+        </div>
+        <button class="go" id="go" type="submit"><span id="action">进入游戏</span></button>
+        <p role="status" id="status">打开声音，跟着节拍点一下</p>
+      </form>
+      <noscript>请开启 JavaScript 再试玩。</noscript>
+    </div>
+  </section>
+</main>
+</body>
+</html>
