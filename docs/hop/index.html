@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-Hans" data-build="946060e99bc02a91">
+<html lang="zh-Hans" data-build="37d4ddf353218542">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; worker-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SvcpLstahp5nnSIKjbGuRKtXsGO7ASUBp4QKDZ7CsPA=' 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; worker-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#fff4ca">
 <title>这间有人睡 · Beatbound</title>
 <link rel="icon" href="data:,">
@@ -35,7 +35,7 @@
       </svg>
       <h1 id="name"><span>拍</span><span>点</span><span>奇</span><span>旅</span></h1>
       <div class="wordmark">BEATBOUND</div>
-      <p class="edition">跳房子 <b>·</b> 接拍版 0.8.1 <b>·</b> 20 秒</p>
+      <p class="edition">跳房子 <b>·</b> 脚印版 0.8.2 <b>·</b> 20 秒</p>
       <form id="unlock" novalidate autocomplete="off">
         <div class="entry">
           <input id="code" type="password" aria-label="试玩口令" placeholder="输入试玩口令" aria-describedby="status" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off" enterkeyhint="go" maxlength="48">
@@ -44,11 +44,18 @@
           </button>
         </div>
         <button class="go" id="go" type="submit"><span id="action">进入游戏</span></button>
-        <p role="status" id="status">打开声音。单脚印点一下，猫拍两下接两下，哈欠停一拍。</p>
+        <p role="status" id="status">打开声音，跟着脚印跳。</p>
       </form>
       <noscript>请开启 JavaScript 再试玩。</noscript>
     </div>
   </section>
 </main>
+<script>document.addEventListener('submit',event=>{
+    if(event.target.id!=='unlock'||event.target.getAttribute('aria-busy')!=='true')return;
+    try{
+      const audio=window.__bbStartAudio??=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+      audio.resume().catch(()=>{});
+    }catch{}
+  });</script>
 </body>
 </html>
